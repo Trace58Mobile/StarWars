@@ -6,6 +6,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
@@ -149,16 +150,29 @@ fun PeopleList(people: List<PersonFragment>) {
 
 @Composable
 fun PersonView(person: PersonFragment) {
-    Card(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(8.dp),
-        elevation = CardDefaults.cardElevation(defaultElevation = 6.dp)
-    ) {
-        ListItem(
-            headlineContent = { Text(person.name, style = MaterialTheme.typography.titleLarge) },
-            supportingContent = { Text(person.homeworld.name, style = MaterialTheme.typography.titleMedium, color = Color.DarkGray) }
-        )
+    Row(modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)) {
+        Card(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(8.dp),
+            elevation = CardDefaults.cardElevation(defaultElevation = 6.dp)
+        ) {
+            ListItem(
+                headlineContent = {
+                    Text(
+                        person.name,
+                        style = MaterialTheme.typography.titleLarge
+                    )
+                },
+                supportingContent = {
+                    Text(
+                        person.homeworld.name,
+                        style = MaterialTheme.typography.titleMedium,
+                        color = Color.DarkGray
+                    )
+                }
+            )
+        }
     }
 }
 
@@ -177,15 +191,23 @@ fun FilmList(filmList: List<FilmFragment>) {
 
 @Composable
 fun FilmView(film: FilmFragment) {
-    Card(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(8.dp),
-        elevation = CardDefaults.cardElevation(defaultElevation = 6.dp)
-    ) {
-        ListItem(
-            headlineContent = { Text(film.title, style = MaterialTheme.typography.titleLarge) },
-            supportingContent = { Text(film.director, style = MaterialTheme.typography.titleMedium, color = Color.DarkGray) }
-        )
+    Row(modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)) {
+        Card(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(8.dp),
+            elevation = CardDefaults.cardElevation(defaultElevation = 6.dp)
+        ) {
+            ListItem(
+                headlineContent = { Text(film.title, style = MaterialTheme.typography.titleLarge) },
+                supportingContent = {
+                    Text(
+                        film.director,
+                        style = MaterialTheme.typography.titleMedium,
+                        color = Color.DarkGray
+                    )
+                }
+            )
+        }
     }
 }
